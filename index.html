@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Library Management System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+/* INTRO */
+.intro-page{
+    position:absolute;
+    width:100%;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+.intro-page::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f') no-repeat center/cover;
+    z-index:-2;
+}
+
+.intro-page::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    z-index:-1;
+}
+
+/* LOGIN */
+.login-page{
+    display:none;
+    min-height:100vh;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+.login-page::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:url('https://images.unsplash.com/photo-1507842217343-583bb7270b66') no-repeat center/cover;
+    z-index:-2;
+}
+
+.login-page::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.7);
+    z-index:-1;
+}
+
+/* LOGIN BOX */
+.container{
+    background:rgba(231, 76, 60, 0.85);
+    padding:30px;
+    border-radius:12px;
+    text-align:center;
+    color:white;
+}
+
+/* DASHBOARD */
+.dashboard{
+    display:none;
+    min-height:100vh;
+    padding:20px;
+    color:white;
+    position:relative;
+}
+
+.dashboard::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:url('https://images.unsplash.com/photo-1512820790803-83ca734da794') no-repeat center/cover;
+    z-index:-2;
+}
+
+.dashboard::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.7);
+    z-index:-1;
+}
+
+/* SEARCH BAR (NEW) */
+.search-bar{
+    display:flex;
+    justify-content:center;
+    margin:20px 0;
+}
+
+.search-bar input{
+    width:60%;
+    padding:12px 15px;
+    border:none;
+    border-radius:25px;
+    background:#2ecc71;
+    color:white;
+    font-size:16px;
+    outline:none;
+}
+
+.search-bar input::placeholder{
+    color:#eaffea;
+}
+
+/* ===== LIBRARY THEME PAGES ===== */
+.page{
+    display:none;
+    min-height:100vh;
+    padding:40px;
+    color:#f5f5dc;
+    position:relative;
+    text-align:center;
+}
+
+.page::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:url('https://images.unsplash.com/photo-1495446815901-a7297e633e8d') no-repeat center/cover;
+    z-index:-2;
+}
+
+.page::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(44, 24, 16, 0.85);
+    z-index:-1;
+}
+
+.page h1{
+    font-family:'Georgia', serif;
+    font-size:42px;
+    color:#ffcc80;
+}
+
+.page p{
+    font-size:18px;
+    color:#d7ccc8;
+}
+
+.book-list{
+    margin-top:30px;
+    font-size:20px;
+    line-height:2;
+    background:rgba(222, 184, 135, 0.95);
+    color:#3e2723;
+    padding:25px;
+    border-radius:12px;
+    display:inline-block;
+    box-shadow:0 0 15px rgba(0,0,0,0.6);
+    font-family:'Georgia', serif;
+}
+
+/* AUTHORS */
+.authors{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+    margin-top:30px;
+}
+
+.author{
+    text-align:center;
+    background:rgba(255,255,255,0.1);
+    padding:15px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.author:hover{
+    transform:scale(1.05);
+}
+
+.author img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+}
+
+/* BUTTON */
+button{
+    padding:10px 20px;
+    border:none;
+    background:#2c3e50;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+input{
+    width:90%;
+    padding:10px;
+    border-radius:6px;
+    border:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div class="intro-page" id="intro">
+<h1>Welcome to Library Management System</h1>
+<p>"A room without books is like a body without a soul."</p>
+<button onclick="enterSite()">Enter System</button>
+</div>
+
+<!-- LOGIN -->
+<div class="login-page" id="loginPage">
+<div class="container">
+<h2>Login</h2>
+
+<form onsubmit="goDashboard(event)">
+<input type="email" placeholder="Email" required><br><br>
+<input type="password" placeholder="Password" required><br><br>
+
+<input type="checkbox" id="agree" required> I agree to Terms & Conditions<br><br>
+
+<button>Login</button>
+
+</form>
+</div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard" id="dashboard">
+<h1 style="text-align:center;">Library Dashboard</h1>
+
+<!-- SEARCH BAR ADDED -->
+<div class="search-bar">
+    <input type="text" placeholder="Search books, authors...">
+</div>
+
+<div class="authors">
+
+<div class="author" onclick="showPage('shakespearePage')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/a/a2/Shakespeare.jpg">
+<h3>William Shakespeare</h3>
+<p>Click to view books</p>
+</div>
+
+<div class="author" onclick="showPage('hawkingPage')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/e/eb/Stephen_Hawking.StarChild.jpg">
+<h3>Stephen Hawking</h3>
+<p>Click to view books</p>
+</div>
+
+<div class="author" onclick="showPage('rowlingPage')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/5/5d/J._K._Rowling_2010.jpg">
+<h3>J.K. Rowling</h3>
+<p>Click to view books</p>
+</div>
+
+</div>
+</div>
+
+<!-- SHAKESPEARE PAGE -->
+<div class="page" id="shakespearePage">
+<h1>William Shakespeare</h1>
+<p>Famous Works</p>
+
+<div class="book-list">
+• Hamlet<br>
+• Macbeth<br>
+• Romeo and Juliet<br>
+• Othello<br>
+• King Lear
+</div>
+
+<br><br>
+<button onclick="back()">⬅ Back</button>
+</div>
+
+<!-- HAWKING PAGE -->
+<div class="page" id="hawkingPage">
+<h1>Stephen Hawking</h1>
+<p>Famous Works</p>
+
+<div class="book-list">
+• A Brief History of Time<br>
+• The Universe in a Nutshell<br>
+• Black Holes and Baby Universes<br>
+• The Grand Design<br>
+• My Brief History
+</div>
+
+<br><br>
+<button onclick="back()">⬅ Back</button>
+</div>
+
+<!-- ROWLING PAGE -->
+<div class="page" id="rowlingPage">
+<h1>J.K. Rowling</h1>
+<p>Famous Works</p>
+
+<div class="book-list">
+• Harry Potter and the Sorcerer's Stone<br>
+• Harry Potter and the Chamber of Secrets<br>
+• Harry Potter and the Prisoner of Azkaban<br>
+• Harry Potter and the Goblet of Fire<br>
+• Harry Potter and the Order of the Phoenix
+</div>
+
+<br><br>
+<button onclick="back()">⬅ Back</button>
+</div>
+
+<script>
+function enterSite(){
+    document.getElementById("intro").style.display="none";
+    document.getElementById("loginPage").style.display="flex";
+}
+
+function goDashboard(e){
+    e.preventDefault();
+    if(!document.getElementById("agree").checked){
+        alert("Accept Terms first");
+        return;
+    }
+    document.getElementById("loginPage").style.display="none";
+    document.getElementById("dashboard").style.display="block";
+}
+
+function showPage(pageId){
+    document.getElementById("dashboard").style.display="none";
+    document.getElementById(pageId).style.display="block";
+}
+
+function back(){
+    document.getElementById("shakespearePage").style.display="none";
+    document.getElementById("rowlingPage").style.display="none";
+    document.getElementById("hawkingPage").style.display="none";
+    document.getElementById("dashboard").style.display="block";
+}
+</script>
+
+</body>
+</html>
